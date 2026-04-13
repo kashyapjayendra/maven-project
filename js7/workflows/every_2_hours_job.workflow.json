@@ -1,0 +1,33 @@
+{
+  "TYPE": "Workflow",
+  "version": "1.1.0",
+  "title": "Every 2 Hours Job - Cron: 0 */2 * * *",
+  "timeZone": "UTC",
+  "instructions": [
+    {
+      "TYPE": "Execute.Named",
+      "jobName": "every_2_hours_job",
+      "label": "run_every_2_hours",
+      "defaultArguments": {}
+    }
+  ],
+  "jobs": {
+    "every_2_hours_job": {
+      "agentName": "primaryAgent",
+      "subagentClusterId": "",
+      "executable": {
+        "TYPE": "ShellScriptExecutable",
+        "script": "#!/bin/bash\necho \"Job executed at $(date -u +'%Y-%m-%dT%H:%M:%SZ')\"\n# Add your job logic here\nexit 0",
+        "v1Compatible": false
+      },
+      "parallelism": 1,
+      "timeout": 3600,
+      "graceTimeout": 60,
+      "failOnErrWritten": false,
+      "warnOnErrWritten": false,
+      "title": "Shell job running every 2 hours",
+      "criticality": "NORMAL",
+      "taskLimit": 1
+    }
+  }
+}

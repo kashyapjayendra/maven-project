@@ -1,0 +1,23 @@
+{
+  "TYPE": "Schedule",
+  "version": "1.1.0",
+  "title": "Run every 2 hours - Cron equivalent: 0 */2 * * *",
+  "workflowName": "every_2_hours_job",
+  "submitOrderToControllerWhenPlanned": true,
+  "planOrderAutomatically": true,
+  "timeZone": "UTC",
+  "calendars": [
+    {
+      "calendarName": "everyday",
+      "includes": {},
+      "periods": [
+        {
+          "begin": "00:00:00",
+          "end": "23:59:59",
+          "repeat": "02:00:00"
+        }
+      ]
+    }
+  ],
+  "orderParameterisations": []
+}
